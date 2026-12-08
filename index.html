@@ -8,7 +8,7 @@
 :root{color-scheme:dark;--bg:#111722;--panel:#1d293b;--panel2:#26354a;--text:#f5f7fb;--muted:#aeb9ca;--border:#34445b;--accent:#3478f6;--pink:#ee4c9b}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-header{position:sticky;top:0;z-index:10;min-height:72px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:12px clamp(12px,4vw,40px);background:rgba(16,21,31,.98);border-bottom:1px solid var(--border)}
+header{position:sticky;top:0;z-index:10;min-height:72px;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px clamp(12px,4vw,40px);background:rgba(16,21,31,.98);border-bottom:1px solid var(--border)}
 .brand{font-size:1.2rem;font-weight:850;letter-spacing:.02em}
 .brand span{color:var(--accent)}
 .icon-btn,.store-button{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--border);border-radius:12px;background:var(--panel);color:var(--text);font:inherit;font-size:1.2rem;cursor:pointer}
@@ -24,15 +24,17 @@ main{width:min(1200px,calc(100% - 32px));margin:0 auto;padding:28px 0 48px}
 .current{margin:0 0 20px;color:#8bb3ff;font-weight:700}
 .notice{margin:18px 0;padding:12px 14px;border:1px solid var(--border);border-radius:12px;background:var(--panel);color:var(--muted);font-size:.92rem}
 .product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
-.card{overflow:hidden;border:1px solid var(--border);border-radius:16px;background:var(--panel)}
+.card{overflow:hidden;border:1px solid var(--border);border-radius:16px;background:var(--panel);display:flex;flex-direction:column}
 .product-art{overflow:hidden;min-height:140px;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#354966,transparent 65%),#172131;font-size:3rem}
 .product-art img{width:100%;height:160px;object-fit:contain;background:#fff}
-.card-content{padding:15px}
+.card-content{padding:15px;flex:1;display:flex;flex-direction:column}
 .store-name{color:#8bb3ff;font-size:.84rem;font-weight:700}
 .card h2{margin:5px 0 7px;font-size:1.1rem}
 .description{min-height:42px;margin:0 0 13px;color:var(--muted);font-size:.9rem}
-.card-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
-.price{font-size:1.08rem;font-weight:800}
+.specs{margin:0 0 12px;color:var(--muted);font-size:.85rem}
+.card-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:auto 0 12px;padding-top:10px}
+.price{display:block;min-height:2.7rem;font-size:1.08rem;font-weight:800;white-space:nowrap}
+.oldprice{display:block;color:var(--muted);font-size:.78rem;font-weight:400}
 .quantity{width:68px;padding:8px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--text);font:inherit}
 .add-button{width:100%;padding:10px 12px}
 .empty{padding:18px 0;color:var(--muted)}
@@ -59,6 +61,29 @@ dialog::backdrop{background:rgba(0,0,0,.68)}
 .item-name{flex:1}
 .item-quantity{width:76px}
 .remove-button{padding:8px 10px;border:1px solid #754257;border-radius:9px;background:#47283a;color:#fff;font:inherit;cursor:pointer}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;margin:0 0 4px;scrollbar-width:thin}
+.chip{flex:none;padding:9px 14px;border:1px solid var(--border);border-radius:999px;background:var(--panel);color:var(--text);font:inherit;font-size:.92rem;cursor:pointer}
+.chip small{margin-left:5px;color:var(--muted)}
+.chip[aria-pressed="true"]{border-color:var(--accent);background:var(--accent);color:#fff;font-weight:700}
+.chip[aria-pressed="true"] small{color:#dbe7ff}
+.near{display:inline-block;margin:2px 0 18px;padding:9px 14px;border:1px solid var(--border);border-radius:11px;background:var(--panel);color:#8bb3ff;font-size:.92rem;text-decoration:none}
+.card{cursor:pointer}
+button.near{font:inherit;font-size:.92rem;cursor:pointer}
+.video-msg{margin:0 0 10px;color:#ffe3a0;font-size:.9rem}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}
+.tag{padding:2px 8px;border-radius:999px;background:var(--panel2);color:var(--muted);font-size:.72rem}
+.tag.f1{background:#1d4d3a;color:#bff0d6}
+.tag.reg{background:#4a3a14;color:#ffe3a0}
+.tag.new{background:var(--pink);color:#fff}
+.detail-dialog{width:min(520px,calc(100% - 24px));max-height:92vh;overflow-y:auto;border-radius:18px;padding:18px}
+.detail-art{display:grid;place-items:center;min-height:160px;margin-bottom:12px;border-radius:12px;background:#172131;font-size:4rem;overflow:hidden}
+.detail-art img{width:100%;max-height:300px;object-fit:contain;background:#fff}
+.spec-table{width:100%;border-collapse:collapse;margin:10px 0}
+.spec-table td{padding:8px 4px;border-bottom:1px solid var(--border)}
+.spec-table td:last-child{text-align:right;font-weight:700}
+.hint{margin:6px 0 12px;color:var(--muted);font-size:.85rem}
+.detail-add{display:flex;gap:10px;align-items:center;margin-top:14px}
+.detail-add .add-button{flex:1}
 .store-head{margin:18px 0 0;padding-bottom:6px;border-bottom:2px solid var(--accent);color:#8bb3ff;font-size:1.05rem}
 .store-sum{display:flex;justify-content:space-between;gap:10px;padding:10px 0 4px;font-weight:800}
 .store-sum small{display:block;color:var(--muted);font-weight:400}
@@ -69,6 +94,8 @@ dialog::backdrop{background:rgba(0,0,0,.68)}
 .list-footer-actions .print-button{border-color:var(--accent);background:var(--accent);color:#fff;font-weight:700}
 
 @media(max-width:560px){
+ .card-bottom{flex-direction:column;align-items:stretch;gap:8px}
+ .card-bottom .quantity{width:100%}
  .brand{font-size:1rem}
  .main-button{padding:9px 10px;font-size:.88rem}
  main{width:calc(100% - 24px)}
@@ -79,20 +106,24 @@ dialog::backdrop{background:rgba(0,0,0,.68)}
  .description{font-size:.82rem}
  .list-dialog{border-radius:0}
 }
+.to-top{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20;display:none;width:48px;height:48px;place-items:center;border:0;border-radius:50%;background:var(--accent);color:#fff;font-size:1.5rem;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.45);cursor:pointer}
+.to-top.show{display:grid}
 #printArea{display:none}
 @media print{
- @page{margin:15mm}
+ @page{size:A4;margin:0}
  html,body{background:#fff!important;color:#000!important;height:auto!important}
  body>*:not(#printArea){display:none!important}
  #printArea{display:block;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:12pt}
+ #printArea .pwrap{width:100%;border-collapse:collapse}
+ #printArea .pwrap>thead>tr>td,#printArea .pwrap>tfoot>tr>td{height:15mm;padding:0;border:0}
+ #printArea .pwrap>tbody>tr>td{padding:0 15mm;border:0}
  #printArea h1{margin:0 0 4px;font-size:18pt}
  #printArea .pdate{margin:0 0 14px;color:#444;font-size:10pt}
- #printArea table{width:100%;border-collapse:collapse}
- #printArea th{padding:6px 4px;border-bottom:2px solid #000;font-size:10pt;text-align:left}
- #printArea td{padding:6px 4px;border-bottom:1px solid #ccc;vertical-align:top}
- #printArea tr{break-inside:avoid}
- #printArea .r{text-align:right;white-space:nowrap}
- #printArea small{display:block;color:#555;font-size:9pt}
+ #printArea table.items{width:100%;table-layout:fixed;border-collapse:collapse}
+ #printArea .items th{padding:6px 4px;border-bottom:2px solid #000;font-size:10pt;text-align:left}
+ #printArea .items td{padding:6px 4px;border-bottom:1px solid #ccc;vertical-align:top;overflow-wrap:anywhere}
+ #printArea .items tr{break-inside:avoid}
+ #printArea .items .r{text-align:right;white-space:nowrap}
  #printArea .pstore{margin:0 0 22px;break-inside:avoid}
  #printArea .pstore h2{margin:0 0 6px;font-size:14pt}
  #printArea .ptotal{margin:10px 0 0;text-align:right;font-size:14pt;font-weight:700;break-inside:avoid}
@@ -103,9 +134,6 @@ dialog::backdrop{background:rgba(0,0,0,.68)}
 <body>
 <header>
   <div class="brand">Pyro<span>Catalog</span></div>
-  <button class="store-button" id="storeButton" type="button" aria-label="Filiale auswählen" title="Filiale auswählen">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18"/><path d="M5 10v10h14V10"/><path d="M3 10l2-6h14l2 6"/><path d="M9 20v-6h6v6"/></svg>
-  </button>
   <div class="header-actions">
     <button class="main-button" id="openListButton" type="button">Einkaufsliste <span class="cart-count" id="cartCount">0</span></button>
   </div>
@@ -114,20 +142,18 @@ dialog::backdrop{background:rgba(0,0,0,.68)}
 <main>
   <section class="hero">
     <h1>Feuerwerksangebote entdecken</h1>
-    <p>Wähle oben deine Filiale und füge Produkte zur Einkaufsliste hinzu.</p>
+    <p>Wähle unten eine Filiale und füge Produkte zur Einkaufsliste hinzu.</p>
     <p class="current" id="currentStore">Alle Filialen</p>
   </section>
-  <p class="notice">Preise laut Prospekten, Stand 08.12.2026. Wo kein Preis steht, folgt er mit dem Prospekt. Preise und Sortiment können je nach Filiale abweichen. Der Verkauf von Feuerwerk der Kategorie F2 ist vom 29. bis 31.12.2026 erlaubt.</p>
+  <p class="notice">Preise laut Händler-Prospekten, Stand 08.12.2026 (über kaufDA). Preise und Sortiment können je nach Filiale abweichen. Preise und Sortiment können je nach Filiale abweichen. Der Verkauf von Feuerwerk der Kategorie F2 ist vom 29. bis 31.12.2026 erlaubt.</p>
+  <div class="chips" id="storeChips" aria-label="Filiale wählen"></div>
+  <div class="chips" id="classChips" aria-label="Klasse wählen"></div>
+  <a class="near" id="nearLink" target="_blank" rel="noopener"></a>
   <section id="products" class="product-grid" aria-live="polite"></section>
 </main>
 
-<dialog class="store-dialog" id="storeDialog">
-  <div class="dialog-header">
-    <h2>Filiale auswählen</h2>
-    <button class="icon-btn" id="closeStoreButton" type="button" aria-label="Schließen">×</button>
-  </div>
-  <div class="store-list" id="storeList"></div>
-</dialog>
+<dialog class="detail-dialog" id="detailDialog"></dialog>
+
 
 <dialog class="list-dialog" id="listDialog">
   <div class="dialog-header">
@@ -143,96 +169,137 @@ dialog::backdrop{background:rgba(0,0,0,.68)}
   </div>
 </dialog>
 
+<button class="to-top" id="toTop" type="button" aria-label="Nach oben" title="Nach oben">↑</button>
+
 <section id="printArea" aria-hidden="true"></section>
 
 <script>
-const stores = ["Aldi Süd","Lidl","Kaufland","REWE","Norma","Penny","Netto","Rofu","Action"];
+const stores = ["Aldi Süd","Lidl","Kaufland","REWE","Norma","Penny","Netto","Action"];
 
-// Produkte: Namen von discounterfeuerwerk.de, Preise aus Prospekten (Stand 08.12.2026).
-// price:null zeigt "Preis folgt". Bild einfügen: image:"bilder/produkt.jpg" (ohne Bild wird das Icon gezeigt).
+// Eigene Produktliste. Preise: Händler-Prospekte (Stand 08.12.2026, über kaufDA).
+// Weitere Artikel einfach als neue Zeile ergänzen. price:null zeigt "Preis folgt".
+// Bild (optional): image:"bilder/dateiname.jpg" – nur eigene Fotos verwenden.
 const products = [
-  {id:1,name:"Weco Wunderkerzen",store:"Aldi Süd",description:"Wunderkerzen, Jugendfeuerwerk F1.",price:1.99,icon:"✨",image:""},
-  {id:2,name:"Weco Knallerbsen",store:"Aldi Süd",description:"Knallerbsen, Jugendfeuerwerk F1.",price:1.99,icon:"🎉",image:""},
-  {id:3,name:"Weco Pyro Kiste",store:"Aldi Süd",description:"Jugendfeuerwerk-Sortiment, F1.",price:4.99,icon:"🎁",image:""},
-  {id:4,name:"Weco Pyro-Superstars",store:"Aldi Süd",description:"Jugendfeuerwerk-Sortiment, F1.",price:8.99,icon:"🎇",image:""},
-  {id:5,name:"Beast",store:"Aldi Süd",description:"Batterie von Weco.",price:null,icon:"🎆",image:""},
-  {id:6,name:"Cyborg",store:"Aldi Süd",description:"Batterie von Weco.",price:null,icon:"🎆",image:""},
-  {id:7,name:"Golden Phoenix",store:"Aldi Süd",description:"Batterie von Weco.",price:null,icon:"🎆",image:""},
-  {id:8,name:"Heavy Metal Reloaded",store:"Aldi Süd",description:"Batterie von Weco.",price:null,icon:"🎆",image:""},
-  {id:9,name:"Hot Rock",store:"Aldi Süd",description:"Batterie von Weco.",price:null,icon:"🎆",image:""},
-  {id:10,name:"Hyperion",store:"Aldi Süd",description:"Batterie von Weco.",price:null,icon:"🎆",image:""},
-  {id:11,name:"Parzival",store:"Aldi Süd",description:"Batterie von Weco.",price:null,icon:"🎆",image:""},
-  {id:12,name:"Plasma Pulse",store:"Aldi Süd",description:"Batterie von Weco.",price:null,icon:"🎆",image:""},
-  {id:13,name:"Poison",store:"Aldi Süd",description:"Batterie von Weco.",price:null,icon:"🎆",image:""},
-  {id:14,name:"Power Circus",store:"Aldi Süd",description:"Batterie von Weco.",price:null,icon:"🎆",image:""},
-  {id:15,name:"Rowdy",store:"Aldi Süd",description:"Batterie von Weco.",price:null,icon:"🎆",image:""},
-  {id:16,name:"Camelot",store:"Aldi Süd",description:"Raketen von Weco.",price:null,icon:"🚀",image:""},
-  {id:17,name:"Ivanhoe und Viel Glück",store:"Aldi Süd",description:"Raketen von Weco.",price:null,icon:"🚀",image:""},
-  {id:18,name:"Night Hawk",store:"Aldi Süd",description:"Raketen von Weco.",price:null,icon:"🚀",image:""},
-  {id:19,name:"Colour Beast",store:"Aldi Süd",description:"Fontäne von Weco.",price:null,icon:"🌋",image:""},
-  {id:20,name:"Hornito",store:"Aldi Süd",description:"Fontäne von Weco.",price:null,icon:"🌋",image:""},
-  {id:21,name:"Magma Monster",store:"Aldi Süd",description:"Fontäne von Weco.",price:null,icon:"🌋",image:""},
-  {id:22,name:"Euphorica",store:"Aldi Süd",description:"Verbundfeuerwerk von Weco.",price:null,icon:"🎇",image:""},
-  {id:23,name:"Midnight Hunter",store:"Aldi Süd",description:"Verbundfeuerwerk von Weco.",price:null,icon:"🎇",image:""},
-  {id:24,name:"Sky of Diamonds",store:"Aldi Süd",description:"Verbundfeuerwerk von Weco.",price:null,icon:"🎇",image:""},
-  {id:25,name:"Double Power",store:"Aldi Süd",description:"Bombenrohr von Weco.",price:null,icon:"💥",image:""},
-  {id:26,name:"Rainbow Fantasy",store:"Aldi Süd",description:"Sortiment von Weco.",price:null,icon:"🎁",image:""},
-  {id:27,name:"Riesen Wunderkerzen",store:"Aldi Süd",description:"Wunderkerzen von Weco.",price:null,icon:"✨",image:""},
-  {id:28,name:"Schatzinsel",store:"Aldi Süd",description:"Sortiment von Weco.",price:null,icon:"🎁",image:""},
-  {id:29,name:"Weco Wunderkerzen",store:"Lidl",description:"Wunderkerzen laut Lidl-Prospekt KW 48.",price:1.99,icon:"✨",image:""},
-  {id:30,name:"Weco Bengalische Handfackeln",store:"Lidl",description:"Handfackeln laut Lidl-Prospekt KW 48.",price:4.99,icon:"🔥",image:""},
-  {id:31,name:"Weco Little Creatures",store:"Lidl",description:"Jugendfeuerwerk laut Lidl-Prospekt KW 48.",price:4.99,icon:"🎆",image:""}
-];
+  {id:"aldi-1",store:"Aldi Süd",name:"Weco Wunderkerzen",category:"Wunderkerzen",maker:"Weco",price:1.99,icon:"✨"},
+  {id:"aldi-2",store:"Aldi Süd",name:"Weco Knallerbsen",category:"Knallerbsen",maker:"Weco",price:1.99,icon:"🎉"},
+  {id:"aldi-3",store:"Aldi Süd",name:"Weco Pyro Kiste",category:"Sortiment",maker:"Weco",price:4.99,icon:"🎁"},
+  {id:"aldi-4",store:"Aldi Süd",name:"Weco Pyro-Superstars",category:"Sortiment",maker:"Weco",price:8.99,icon:"🎇"},
+  {id:"lidl-1",store:"Lidl",name:"Weco Wunderkerzen",category:"Wunderkerzen",maker:"Weco",price:1.99,icon:"✨"},
+  {id:"lidl-2",store:"Lidl",name:"Weco Bengalische Handfackeln",category:"Handfackeln",maker:"Weco",price:4.99,icon:"🔥"},
+  {id:"lidl-3",store:"Lidl",name:"Weco Little Creatures",category:"Jugendfeuerwerk",maker:"Weco",price:4.99,icon:"🎆"}
+].map(p=>({cls:"",shots:null,caliber:"",duration:"",regional:false,isNew:false,oldPrice:null,image:"",...p}));
+const videoLinks = {};
 
 const $ = id => document.getElementById(id);
 const productContainer = $("products");
-const storeDialog = $("storeDialog");
-const storeList = $("storeList");
 const listDialog = $("listDialog");
 const listItems = $("listItems");
 const cartCount = $("cartCount");
+const detailDialog = $("detailDialog");
 const currentStore = $("currentStore");
 
 let selectedStore = "";
+let filterKind = "";
 const cart = new Map();
 
 const formatPrice = v => new Intl.NumberFormat("de-DE",{style:"currency",currency:"EUR"}).format(v);
 
-/* ---------- Filialauswahl ---------- */
+/* ---------- Filialauswahl und Filter ---------- */
+function selectStore(store){
+  selectedStore = store;
+  updateStoreButtons();
+  renderProducts();
+}
+
 function fillStoreOptions(){
+  const chips = $("storeChips");
   ["",...stores].forEach(store=>{
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "store-choice";
-    b.textContent = store || "Alle Filialen";
-    b.dataset.store = store;
-    b.addEventListener("click",()=>{
-      selectedStore = store;
-      updateStoreButtons();
-      renderProducts();
-      storeDialog.close();
-    });
-    storeList.appendChild(b);
+    const count = products.filter(p=>!store || p.store === store).length;
+
+
+    const c = document.createElement("button");
+    c.type = "button";
+    c.className = "chip";
+    c.dataset.store = store;
+    c.textContent = store || "Alle";
+    const n = document.createElement("small");
+    n.textContent = count;
+    c.appendChild(n);
+    c.addEventListener("click",()=>selectStore(store));
+    chips.appendChild(c);
+  });
+
+  const kinds = [["","Alle Klassen"],["F1","F1 (ab 12)"],["F2","F2 (ab 18)"],["regional","Regional"],["new","Neu"]].filter(([val])=>
+    val === "" || products.some(p=>val === "regional" ? p.regional : val === "new" ? p.isNew : p.cls === val));
+  $("classChips").hidden = kinds.length < 2;
+  kinds.forEach(([val,label])=>{
+    const c = document.createElement("button");
+    c.type = "button";
+    c.className = "chip";
+    c.dataset.kind = val;
+    c.textContent = label;
+    c.addEventListener("click",()=>{filterKind = val;updateStoreButtons();renderProducts();});
+    $("classChips").appendChild(c);
   });
   updateStoreButtons();
 }
 
 function updateStoreButtons(){
-  storeList.querySelectorAll(".store-choice").forEach(b=>{
+  document.querySelectorAll(".chip[data-store]").forEach(b=>{
     b.setAttribute("aria-pressed",String(b.dataset.store === selectedStore));
   });
+  document.querySelectorAll(".chip[data-kind]").forEach(b=>{
+    b.setAttribute("aria-pressed",String(b.dataset.kind === filterKind));
+  });
   currentStore.textContent = selectedStore || "Alle Filialen";
+  const near = $("nearLink");
+  near.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent((selectedStore || "Feuerwerk Verkauf") + " Filiale");
+  near.textContent = "📍 " + (selectedStore ? selectedStore + " in meiner Nähe" : "Filialen in meiner Nähe");
+}
+
+function specsLine(p){
+  return [p.category, p.maker,
+    p.shots ? p.shots + " Schuss" : "",
+    p.caliber ? "Kaliber " + p.caliber + " mm" : "",
+    p.duration ? p.duration + " Sek." : ""].filter(Boolean).join(" · ");
+}
+
+function makeTag(text,cls){
+  const t = document.createElement("span");
+  t.className = "tag " + cls;
+  t.textContent = text;
+  return t;
+}
+
+function priceText(p){
+  return p.price == null ? "Preis folgt" : formatPrice(p.price);
+}
+
+function makeArt(p,container){
+  if(p.image){
+    const img = document.createElement("img");
+    img.src = p.image;
+    img.alt = p.name;
+    img.loading = "lazy";
+    img.addEventListener("error",()=>{img.remove();container.textContent = p.icon;});
+    container.appendChild(img);
+  }else{
+    container.textContent = p.icon;
+  }
 }
 
 /* ---------- Produkte ---------- */
 function renderProducts(){
-  const visible = products.filter(p => !selectedStore || p.store === selectedStore);
+  const visible = products.filter(p=>
+    (!selectedStore || p.store === selectedStore) &&
+    (filterKind === "" || (filterKind === "regional" ? p.regional : filterKind === "new" ? p.isNew : p.cls === filterKind))
+  );
   productContainer.replaceChildren();
 
   if(!visible.length){
     const e = document.createElement("p");
     e.className = "empty";
-    e.textContent = "Für diese Filiale liegen noch keine Prospektpreise vor.";
+    e.textContent = "Keine Produkte für diese Auswahl gefunden.";
     productContainer.appendChild(e);
     return;
   }
@@ -243,16 +310,7 @@ function renderProducts(){
 
     const art = document.createElement("div");
     art.className = "product-art";
-        if(p.image){
-      const img = document.createElement("img");
-      img.src = p.image;
-      img.alt = p.name;
-      img.loading = "lazy";
-      img.addEventListener("error",()=>{img.remove();art.textContent = p.icon;});
-      art.appendChild(img);
-    }else{
-      art.textContent = p.icon;
-    }
+    makeArt(p,art);
 
     const content = document.createElement("div");
     content.className = "card-content";
@@ -264,16 +322,28 @@ function renderProducts(){
     const title = document.createElement("h2");
     title.textContent = p.name;
 
-    const desc = document.createElement("p");
-    desc.className = "description";
-    desc.textContent = p.description;
+    const tags = document.createElement("div");
+    tags.className = "tags";
+    if(p.cls) tags.appendChild(makeTag(p.cls, p.cls === "F1" ? "f1" : ""));
+    if(p.regional) tags.appendChild(makeTag("Regional","reg"));
+    if(p.isNew) tags.appendChild(makeTag("Neu","new"));
+
+    const specs = document.createElement("p");
+    specs.className = "specs";
+    specs.textContent = specsLine(p);
 
     const bottom = document.createElement("div");
     bottom.className = "card-bottom";
 
     const price = document.createElement("span");
     price.className = "price";
-    price.textContent = p.price == null ? "Preis folgt" : formatPrice(p.price);
+    price.textContent = priceText(p);
+    if(p.price == null && p.oldPrice != null){
+      const old = document.createElement("small");
+      old.className = "oldprice";
+      old.textContent = "Letzter Preis: " + formatPrice(p.oldPrice);
+      price.appendChild(old);
+    }
 
     const qty = document.createElement("input");
     qty.className = "quantity";
@@ -289,10 +359,111 @@ function renderProducts(){
     add.addEventListener("click",()=>addToCart(p.id,Number(qty.value)));
 
     bottom.append(price,qty);
-    content.append(sn,title,desc,bottom,add);
+    content.append(sn,title,tags,specs,bottom,add);
     card.append(art,content);
+    card.addEventListener("click",e=>{
+      if(e.target.closest("button,input")) return;
+      openDetail(p);
+    });
     productContainer.appendChild(card);
   });
+}
+
+/* ---------- Detailansicht ---------- */
+function openDetail(p){
+  detailDialog.replaceChildren();
+
+  const head = document.createElement("div");
+  head.className = "dialog-header";
+  const h = document.createElement("h2");
+  h.textContent = p.name;
+  const x = document.createElement("button");
+  x.className = "icon-btn";
+  x.type = "button";
+  x.textContent = "×";
+  x.setAttribute("aria-label","Schließen");
+  x.addEventListener("click",()=>detailDialog.close());
+  head.append(h,x);
+
+  const art = document.createElement("div");
+  art.className = "detail-art";
+  makeArt(p,art);
+
+  const sn = document.createElement("div");
+  sn.className = "store-name";
+  sn.textContent = p.store;
+
+  const price = document.createElement("p");
+  price.className = "price";
+  price.textContent = priceText(p);
+  if(p.price == null && p.oldPrice != null){
+    const old = document.createElement("small");
+    old.className = "oldprice";
+    old.textContent = "Letzter Preis: " + formatPrice(p.oldPrice);
+    price.appendChild(old);
+  }
+
+  const table = document.createElement("table");
+  table.className = "spec-table";
+  [["Kategorie",p.category],["Klasse",p.cls],["Hersteller",p.maker],
+   ["Schuss",p.shots],["Kaliber",p.caliber ? p.caliber + " mm" : ""],
+   ["Brenndauer",p.duration ? p.duration + " Sek." : ""]].forEach(([k,v])=>{
+    if(!v) return;
+    const r = table.insertRow();
+    r.insertCell().textContent = k;
+    r.insertCell().textContent = v;
+  });
+
+  const hint = document.createElement("p");
+  hint.className = "hint";
+  hint.textContent = (p.cls === "F1" ? "F1: Kleinstfeuerwerk, Abgabe ab 12 Jahren." : p.cls === "F2" ? "F2: Abgabe ab 18 Jahren, Verkauf nur vom 29. bis 31.12." : "")
+    + (p.regional ? " Regional: nicht in allen Filialen erhältlich." : "");
+
+  const add = document.createElement("div");
+  add.className = "detail-add";
+  const qty = document.createElement("input");
+  qty.className = "quantity";
+  qty.type = "number";
+  qty.min = "1";
+  qty.value = "1";
+  qty.setAttribute("aria-label","Anzahl");
+  const btn = document.createElement("button");
+  btn.className = "add-button";
+  btn.type = "button";
+  btn.textContent = "Zur Einkaufsliste hinzufügen";
+  btn.addEventListener("click",()=>{
+    addToCart(p.id,Number(qty.value));
+    btn.textContent = "Hinzugefügt ✓";
+    setTimeout(()=>{btn.textContent = "Zur Einkaufsliste hinzufügen";},1500);
+  });
+  add.append(qty,btn);
+
+  let video = null;
+  if(p.category === "Batterie" || p.category === "Verbund"){
+    video = document.createElement("div");
+    const link = videoLinks[p.id];
+    if(link){
+      const a = document.createElement("a");
+      a.className = "near";
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.href = link;
+      a.textContent = "▶ Video ansehen";
+      video.appendChild(a);
+    }else{
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "near";
+      b.textContent = "▶ Video ansehen";
+      const m = document.createElement("p");
+      m.className = "video-msg";
+      b.addEventListener("click",()=>{m.textContent = "Video noch nicht verfügbar";});
+      video.append(b,m);
+    }
+  }
+
+  detailDialog.append(head,art,sn,price,...(video ? [video] : []),table,hint,add);
+  detailDialog.showModal();
 }
 
 /* ---------- Einkaufsliste ---------- */
@@ -422,4 +593,104 @@ function buildPrintArea(){
   h.textContent = "Einkaufsliste – PyroCatalog";
   const d = document.createElement("p");
   d.className = "pdate";
-  d.textContent = new Date().toLoca
+  d.textContent = new Date().toLocaleDateString("de-DE");
+  const content = document.createElement("div");
+  content.append(h,d);
+
+  for(const [store,entries] of groupByStore()){
+    const box = document.createElement("section");
+    box.className = "pstore";
+
+    const h2 = document.createElement("h2");
+    h2.textContent = store;
+
+    const table = document.createElement("table");
+    table.className = "items";
+    const cg = document.createElement("colgroup");
+    [46,12,21,21].forEach(w=>{const c = document.createElement("col");c.style.width = w + "%";cg.appendChild(c);});
+    table.appendChild(cg);
+    const head = table.createTHead().insertRow();
+    [["Artikel",""],["Menge","r"],["Einzelpreis","r"],["Preis","r"]].forEach(([t,c])=>{
+      const th = document.createElement("th");
+      th.textContent = t;
+      if(c) th.className = c;
+      head.appendChild(th);
+    });
+
+    const body = table.createTBody();
+    for(const [,item] of entries){
+      const price = item.product.price;
+      const row = body.insertRow();
+      row.insertCell().textContent = item.name;
+
+      const c2 = row.insertCell();
+      c2.className = "r";
+      c2.textContent = item.quantity + " ×";
+
+      const c3 = row.insertCell();
+      c3.className = "r";
+      c3.textContent = price == null ? "Preis folgt" : formatPrice(price);
+
+      const c4 = row.insertCell();
+      c4.className = "r";
+      c4.textContent = price == null ? "–" : formatPrice(price * item.quantity);
+    }
+
+    const {total,missing} = storeSum(entries);
+    const t = document.createElement("p");
+    t.className = "ptotal";
+    t.textContent = "Summe " + store + ": " + formatPrice(total);
+    box.append(h2,table,t);
+
+    if(missing){
+      const n = document.createElement("p");
+      n.className = "pnote";
+      n.textContent = "Artikel mit „Preis folgt“ sind nicht enthalten.";
+      box.appendChild(n);
+    }
+    content.appendChild(box);
+  }
+
+  const wrap = document.createElement("table");
+  wrap.className = "pwrap";
+  const spacer = () => {
+    const td = document.createElement("td");
+    const sp = document.createElement("div");
+    sp.style.height = "15mm";
+    td.appendChild(sp);
+    return td;
+  };
+  wrap.createTHead().insertRow().appendChild(spacer());
+  wrap.createTBody().insertRow().insertCell().appendChild(content);
+  wrap.createTFoot().insertRow().appendChild(spacer());
+  area.appendChild(wrap);
+}
+
+function printList(){
+  if(cart.size === 0){
+    alert("Deine Einkaufsliste ist leer.");
+    return;
+  }
+  buildPrintArea();
+  listDialog.close();
+  setTimeout(()=>window.print(),150);
+}
+
+/* ---------- Events ---------- */
+const toTop = $("toTop");
+window.addEventListener("scroll",()=>toTop.classList.toggle("show",window.scrollY > 400),{passive:true});
+toTop.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
+$("openListButton").addEventListener("click",()=>listDialog.showModal());
+$("closeListButton").addEventListener("click",()=>listDialog.close());
+$("clearListButton").addEventListener("click",()=>{cart.clear();renderCart();});
+$("printButton").addEventListener("click",printList);
+[listDialog,detailDialog].forEach(dlg=>{
+  dlg.addEventListener("click",e=>{if(e.target === dlg) dlg.close();});
+});
+
+fillStoreOptions();
+renderProducts();
+renderCart();
+</script>
+</body>
+</html>
